@@ -68,6 +68,8 @@ console.log(modalWindows);
 const accordions = document.querySelectorAll(".accordion__container");
 
 function toggleAccordion(event) {
+  console.log("event", event);
+
   const accordionContainer =
     event.target.closest("[accordion-type]") ??
     event.target.closest(".accordion__container");
@@ -77,7 +79,16 @@ function toggleAccordion(event) {
   const isAccordionHeader =
     event.target.classList.contains("accordion__header");
 
-  if (isAccordionHeader) {
+  const isAccordionTitle = event.target.classList.contains(
+    "accordion__header-title"
+  );
+  const isAccordionChevron = event.target.classList.contains(
+    "accordion__header-chevron"
+  );
+
+  console.log("isAccordionTitle", isAccordionTitle);
+
+  if (isAccordionHeader || isAccordionTitle || isAccordionChevron) {
     const parentElement = event.target.closest("[accordion-id]");
     const accordionState = parentElement.getAttribute("accordion-state");
 

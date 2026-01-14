@@ -103,3 +103,12 @@
 .accordion__block[accordion-state="open"] .accordion__header img {
   rotate: 180deg;
 }
+
+/* 
+.accordion__header-title {
+pointer-events: none;
+}
+.accordion__header-chevron {
+pointer-events: none;
+} */
+/*  Можно было сделать через CSS таким методом */
